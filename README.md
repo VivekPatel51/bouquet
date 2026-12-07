@@ -1,5 +1,7 @@
 # bouquet 💐
 
+**Live:** https://vivekpatel51.github.io/bouquet/ (add a message with `?msg=Happy%20birthday`)
+
 An animated 3D bouquet drawn in glowing points and lines: three Stargazer-style lilies, two Phalaenopsis orchid sprays, three chrysanthemums, four spray roses, baby's breath, silver-dollar eucalyptus and leatherleaf fern, tied with a ribbon in kraft paper.
 
 The art style comes from [Kenzamn/lily](https://github.com/Kenzamn/lily) (`lily.html`). Its `petalSurface()`, `frame(center, axis)`, seeded randomness, hair fibres and connecting lines are reused and extended here. Rendering uses three.js, the intro is a GSAP timeline, and there is no build step.
