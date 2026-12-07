@@ -37,6 +37,29 @@ Then open the URL it prints (usually http://localhost:3000). Any static file ser
 
 `tests/` has one page per generator (`tests/lily.html`, `tests/orchid.html`, …). Each loops closed → open → closed, so you can check the unfurl in isolation.
 
+## Music
+
+The page opens on a **tap to open 💐** screen. Phones block autoplay, so that tap starts the bloom animation and track 1 at the same moment. The playlist is **Mice on Venus → Subwoofer Lullaby → Sweden** by C418, and it loops.
+
+**Player:**
+- **Controls:** a glass pill at the bottom has ⏮ previous, ⏯ play/pause, ⏭ next and 🔇 mute. Each button is a 44 px touch target.
+- **Keyboard:** Space plays or pauses, ← goes to the previous song, → to the next.
+- **Fades:** music fades in from silence on the first tap. Each song crossfades into the next over 2 s, and skipping fades over 0.5 s.
+- **Title:** "Sweden — C418" fades in when the song changes, then dims.
+
+**Behind the scenes:**
+- **Two decks:** audio runs through two `<audio>` decks routed into Web Audio gain nodes. iOS ignores `audio.volume`, so the fades have to go through Web Audio.
+- **Loading:** only the current track and the next one are ever fetched.
+- **Errors:** a file that fails to load is skipped quietly.
+
+The files in `music/` are 128 kbps MP3s encoded with ffmpeg, with their title and artist tags kept:
+
+```sh
+ffmpeg -i "<source>.mp3" -map 0:a -c:a libmp3lame -b:a 128k -map_metadata 0 -id3v2_version 3 music/sweden.mp3
+```
+
+`?still` and `?solo=` skip the tap screen and the music.
+
 ## How it works
 
 - **Generators.** Each flower type is a function `makeX(center, axis, seed, palette)` that appends point and line geometry to shared buffers:
