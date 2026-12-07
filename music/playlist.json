@@ -1,0 +1,170 @@
+[
+ {
+  "n": 1,
+  "title": "Key",
+  "artist": "C418",
+  "file": "music/01-key.mp3",
+  "duration": "1:05"
+ },
+ {
+  "n": 2,
+  "title": "Door",
+  "artist": "C418",
+  "file": "music/02-door.mp3",
+  "duration": "1:51"
+ },
+ {
+  "n": 3,
+  "title": "Subwoofer Lullaby",
+  "artist": "C418",
+  "file": "music/03-subwoofer-lullaby.mp3",
+  "duration": "3:28"
+ },
+ {
+  "n": 4,
+  "title": "Death",
+  "artist": "C418",
+  "file": "music/04-death.mp3",
+  "duration": "0:41"
+ },
+ {
+  "n": 5,
+  "title": "Living Mice",
+  "artist": "C418",
+  "file": "music/05-living-mice.mp3",
+  "duration": "2:57"
+ },
+ {
+  "n": 6,
+  "title": "Moog City",
+  "artist": "C418",
+  "file": "music/06-moog-city.mp3",
+  "duration": "2:40"
+ },
+ {
+  "n": 7,
+  "title": "Haggstrom",
+  "artist": "C418",
+  "file": "music/07-haggstrom.mp3",
+  "duration": "3:24"
+ },
+ {
+  "n": 8,
+  "title": "Minecraft",
+  "artist": "C418",
+  "file": "music/08-minecraft.mp3",
+  "duration": "4:14"
+ },
+ {
+  "n": 9,
+  "title": "Oxygène",
+  "artist": "C418",
+  "file": "music/09-oxygene.mp3",
+  "duration": "1:05"
+ },
+ {
+  "n": 10,
+  "title": "Équinoxe",
+  "artist": "C418",
+  "file": "music/10-equinoxe.mp3",
+  "duration": "1:54"
+ },
+ {
+  "n": 11,
+  "title": "Mice on Venus",
+  "artist": "C418",
+  "file": "music/11-mice-on-venus.mp3",
+  "duration": "4:41"
+ },
+ {
+  "n": 12,
+  "title": "Dry Hands",
+  "artist": "C418",
+  "file": "music/12-dry-hands.mp3",
+  "duration": "1:08"
+ },
+ {
+  "n": 13,
+  "title": "Wet Hands",
+  "artist": "C418",
+  "file": "music/13-wet-hands.mp3",
+  "duration": "1:30"
+ },
+ {
+  "n": 14,
+  "title": "Clark",
+  "artist": "C418",
+  "file": "music/14-clark.mp3",
+  "duration": "3:11"
+ },
+ {
+  "n": 15,
+  "title": "Chris",
+  "artist": "C418",
+  "file": "music/15-chris.mp3",
+  "duration": "1:27"
+ },
+ {
+  "n": 16,
+  "title": "Thirteen",
+  "artist": "C418",
+  "file": "music/16-thirteen.mp3",
+  "duration": "2:56"
+ },
+ {
+  "n": 17,
+  "title": "Excuse",
+  "artist": "C418",
+  "file": "music/17-excuse.mp3",
+  "duration": "2:04"
+ },
+ {
+  "n": 18,
+  "title": "Sweden",
+  "artist": "C418",
+  "file": "music/18-sweden.mp3",
+  "duration": "3:35"
+ },
+ {
+  "n": 19,
+  "title": "Cat",
+  "artist": "C418",
+  "file": "music/19-cat.mp3",
+  "duration": "3:06"
+ },
+ {
+  "n": 20,
+  "title": "Dog",
+  "artist": "C418",
+  "file": "music/20-dog.mp3",
+  "duration": "2:25"
+ },
+ {
+  "n": 21,
+  "title": "Danny",
+  "artist": "C418",
+  "file": "music/21-danny.mp3",
+  "duration": "4:14"
+ },
+ {
+  "n": 22,
+  "title": "Beginning",
+  "artist": "C418",
+  "file": "music/22-beginning.mp3",
+  "duration": "1:42"
+ },
+ {
+  "n": 23,
+  "title": "Droopy likes ricochet",
+  "artist": "C418",
+  "file": "music/23-droopy-likes-ricochet.mp3",
+  "duration": "1:36"
+ },
+ {
+  "n": 24,
+  "title": "Droopy likes your face",
+  "artist": "C418",
+  "file": "music/24-droopy-likes-your-face.mp3",
+  "duration": "1:56"
+ }
+]

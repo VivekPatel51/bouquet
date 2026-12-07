@@ -42,6 +42,57 @@
   #player svg{width:20px;height:20px;fill:currentColor;pointer-events:none}
   #song{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:3;text-align:center;color:#fdeef2;opacity:0;pointer-events:none;
         font:500 13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-shadow:0 0 10px rgba(255,150,195,.75)}
+  #player svg.st{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  #player button.tg[aria-pressed="false"]{opacity:.55}
+  #player button.tg[aria-pressed="true"]{color:#ff9cc6;filter:drop-shadow(0 0 6px rgba(255,130,185,.9))}
+  #player button[aria-expanded="true"]{color:#ff9cc6;background:rgba(255,150,195,.14)}
+  @media (max-width:360px){#player{padding:3px 4px;gap:0}#player button{width:42px}}
+  #picker{position:fixed;inset:0;z-index:6;display:none;touch-action:none}
+  #picker.show{display:block}
+  .pk-backdrop{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(30,6,18,.25),rgba(0,0,0,.45));opacity:0}
+  .pk-panel{position:absolute;top:12px;right:12px;bottom:12px;width:320px;max-width:calc(100vw - 24px);display:flex;flex-direction:column;box-sizing:border-box;
+            color:#fdeef2;font:14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;
+            background:linear-gradient(180deg,rgba(40,14,30,.62),rgba(14,6,12,.72));-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);
+            border:1px solid rgba(255,190,215,.2);border-radius:20px;box-shadow:0 0 44px rgba(255,130,185,.16),inset 0 0 22px rgba(255,255,255,.03)}
+  .pk-grab{display:none}
+  .pk-head{display:flex;align-items:center;justify-content:space-between;padding:14px 8px 4px 18px;touch-action:none}
+  .pk-head b{display:block;font:italic 500 20px/1.2 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:.02em;text-shadow:0 0 12px rgba(255,150,195,.65)}
+  .pk-head small{display:block;margin-top:2px;font-size:12px;letter-spacing:.06em;opacity:.55}
+  .pk-close{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center}
+  .pk-close:hover,.pk-close:focus-visible{background:rgba(255,200,225,.12);outline:none}
+  .pk-panel svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+  .pk-search{display:flex;align-items:center;gap:8px;margin:8px 14px 8px;padding:0 12px;height:42px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,200,225,.14);color:rgba(253,238,242,.6)}
+  .pk-search:focus-within{border-color:rgba(255,160,200,.5);box-shadow:0 0 14px rgba(255,140,190,.18)}
+  .pk-search input{flex:1;min-width:0;height:100%;border:0;outline:none;background:transparent;color:#fdeef2;font:inherit;font-size:16px}
+  .pk-search input::placeholder{color:rgba(253,238,242,.42)}
+  .pk-search input::-webkit-search-cancel-button{filter:invert(1) opacity(.5)}
+  .pk-list{flex:1;min-height:0;margin:0;padding:2px 8px 14px;list-style:none;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;
+           scrollbar-width:thin;scrollbar-color:rgba(255,180,210,.25) transparent}
+  .pk-list li[hidden]{display:none}
+  .pk-row{display:grid;grid-template-columns:28px 1fr auto auto;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 12px 0 8px;margin:1px 0;
+          border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+  .pk-row:hover{background:rgba(255,200,225,.07)}
+  .pk-row:focus-visible{outline:1px solid rgba(255,170,205,.6);outline-offset:-1px}
+  .pk-n,.pk-d{font-size:12px;font-variant-numeric:tabular-nums;opacity:.45}
+  .pk-n{text-align:right}
+  .pk-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pk-eq{display:none;align-items:flex-end;gap:2px;height:13px}
+  .pk-eq i{width:3px;height:100%;border-radius:1px;background:#ff9cc6;transform-origin:50% 100%;animation:eq .9s ease-in-out infinite;box-shadow:0 0 6px rgba(255,140,190,.8)}
+  .pk-eq i:nth-child(2){animation-duration:.7s;animation-delay:-.3s}.pk-eq i:nth-child(3){animation-duration:1.1s;animation-delay:-.6s}
+  #picker:not(.playing) .pk-eq i{animation-play-state:paused}
+  @keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+  .pk-row.on{background:rgba(255,150,195,.13);color:#ffc4dc;box-shadow:inset 0 0 0 1px rgba(255,160,200,.28)}
+  .pk-row.on .pk-t{text-shadow:0 0 10px rgba(255,140,190,.75)}
+  .pk-row.on .pk-eq{display:inline-flex}
+  .pk-row.on .pk-n,.pk-row.on .pk-d{opacity:.8}
+  .pk-empty{margin:18px;text-align:center;opacity:.5}
+  @media (min-width:641px){#player,#song{z-index:7}}   /* desktop: the pill (and its ♫ button) stays usable above the side panel */
+  @media (max-width:640px){
+    .pk-panel{top:auto;left:0;right:0;bottom:0;width:auto;max-width:none;height:60vh;height:60dvh;border-radius:22px 22px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom)}
+    .pk-grab{display:flex;justify-content:center;padding:9px 0 0;touch-action:none;cursor:grab}
+    .pk-grab i{width:40px;height:5px;border-radius:3px;background:rgba(255,220,235,.35)}
+    .pk-head{padding-top:6px}
+  }
   #nogl{position:fixed;inset:0;display:none;align-items:center;justify-content:center;color:#fbe;font:18px Georgia,serif;text-align:center;padding:24px}
 </style>
 <script type="importmap">
@@ -62,7 +113,10 @@
   <button id="pPrev" type="button" aria-label="Previous song" title="Previous (←)"><svg viewBox="0 0 24 24"><path d="M6 5h2.2v14H6zM19 5v14L9 12z"/></svg></button>
   <button id="pPlay" type="button" aria-label="Pause" title="Play / pause (space)"><svg viewBox="0 0 24 24"><path id="pPlayIcon" d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg></button>
   <button id="pNext" type="button" aria-label="Next song" title="Next (→)"><svg viewBox="0 0 24 24"><path d="M15.8 5H18v14h-2.2zM5 5v14l10-7z"/></svg></button>
+  <button id="pShuffle" class="tg" type="button" aria-label="Shuffle" aria-pressed="false" title="Shuffle"><svg viewBox="0 0 24 24" class="st"><path d="M3 7h3.2c2 0 3.2 1 4.3 2.6l2.6 4c1.1 1.6 2.3 2.4 4.3 2.4H21M3 17h3.2c1.4 0 2.4-.5 3.2-1.3M14 8.3c.8-.8 1.8-1.3 3.4-1.3H21M18.2 4.2L21 7l-2.8 2.8M18.2 14.2L21 17l-2.8 2.8"/></svg></button>
+  <button id="pRepeat" class="tg" type="button" aria-label="Repeat one" aria-pressed="false" title="Repeat one"><svg viewBox="0 0 24 24" class="st"><path d="M17 3l3 3-3 3M4 11.5V10a4 4 0 014-4h12M7 21l-3-3 3-3M20 12.5V14a4 4 0 01-4 4H4"/><path d="M11 10.6l1.6-1.1v5" stroke-width="1.6"/></svg></button>
   <button id="pMute" type="button" aria-label="Mute" title="Mute"><svg viewBox="0 0 24 24"><path d="M3.5 9v6h4l5 4.5v-15L7.5 9z"/><path id="pMuteIcon" d="M16 9a4.2 4.2 0 010 6M18.6 6.5a7.6 7.6 0 010 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button id="pList" type="button" aria-label="Song list" aria-expanded="false" title="Songs"><svg viewBox="0 0 24 24"><path d="M9 17.6a2.6 2.6 0 11-2-2.5V5.2l11-2.2v12.6a2.6 2.6 0 11-2-2.5V7.6L9 9z"/></svg></button>
 </div>
 <div id="fps"></div>
 <div id="nogl">This bouquet needs WebGL 2 💐</div>
@@ -1049,28 +1103,59 @@ function buildTimeline() {
 }
 buildTimeline();
 /* ================================================================
-   Music: 3-song playlist (Mice on Venus → Subwoofer Lullaby → Sweden → loop).
-   Two <audio> decks routed through Web Audio gain nodes (iOS ignores
-   element.volume), so fades and crossfades work on phones too.
+   Music: the whole album, read from music/playlist.json (nothing hard-coded).
+   Starts on Mice on Venus (or the last song played), continues in track
+   order and loops; 🔀 shuffle (no repeats until every song has played),
+   🔁 repeat-one. Two <audio> decks routed through Web Audio gain nodes
+   (iOS ignores element.volume) so fades and crossfades work on phones too.
    Only the current track and the next one are ever loaded.
    ================================================================ */
 const MUSIC_ON = !STILL && !SOLO;
-const TRACKS = [
-  { src: 'music/mice-on-venus.mp3', title: 'Mice on Venus' },
-  { src: 'music/subwoofer-lullaby.mp3', title: 'Subwoofer Lullaby' },
-  { src: 'music/sweden.mp3', title: 'Sweden' },
-];
-const ARTIST = 'C418', XFADE = 2.0, SKIP_FADE = 0.5, FIRST_FADE = 3.0;
-const player = MUSIC_ON ? (() => {
-  let ctx = null, bus = null, master = null, idx = 0, cur = 0, playing = false, muted = false, token = 0, fails = 0;
+const XFADE = 2.0, SKIP_FADE = 0.5, FIRST_FADE = 3.0, DEFAULT_SONG = 'mice on venus';
+const STORE_KEY = 'bouquet.music.v1';
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; } },
+  save(o) { try { localStorage.setItem(STORE_KEY, JSON.stringify(o)); } catch (e) { /* private mode etc. */ } },
+};
+const fold = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+function createPlayer(TRACKS, onChange) {
+  const N = TRACKS.length, saved = store.get();
+  let ctx = null, bus = null, master = null, cur = 0, playing = false, token = 0, fails = 0;
+  let muted = !!saved.mute, shuffle = !!saved.shuffle, repeat = !!saved.repeat;
+  let idx = TRACKS.findIndex(t => t.file === saved.last);
+  if (idx < 0) idx = Math.max(0, TRACKS.findIndex(t => fold(t.title) === DEFAULT_SONG));
+
+  // ---- play order: identity in album mode; a growing queue of permutations in shuffle mode
+  let order = [], pos = 0;
+  const perm = () => { const a = TRACKS.map((_, i) => i); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function buildOrder(first) {
+    if (!shuffle) { order = TRACKS.map((_, i) => i); pos = first; return; }
+    order = [first, ...perm().filter(i => i !== first)]; pos = 0;
+  }
+  function ensureAhead() {
+    if (!shuffle || pos + 1 < order.length) return;
+    const p = perm(); if (N > 1 && p[0] === order[order.length - 1]) [p[0], p[1]] = [p[1], p[0]];
+    order.push(...p);
+  }
+  const peekNext = () => { if (!shuffle) return (idx + 1) % N; ensureAhead(); return order[pos + 1]; };
+  function step(dir) {
+    if (!shuffle) { pos = (idx + dir + N) % N; return pos; }
+    if (dir > 0) { ensureAhead(); pos++; } else if (pos > 0) pos--;
+    return order[pos];
+  }
+  buildOrder(idx);
+  const persist = () => store.save({ last: TRACKS[idx].file, shuffle, mute: muted, repeat });
+
+  // ---- two decks
   const decks = [0, 1].map(k => {
     const a = new Audio(); a.preload = 'none'; a.playsInline = true; a.setAttribute('playsinline', '');
     const d = { a, g: null, idx: -1, fading: false, k };
     a.addEventListener('timeupdate', () => {
-      if (d !== decks[cur] || !playing || d.fading || !isFinite(a.duration)) return;
-      if (a.currentTime >= a.duration - XFADE) { d.fading = true; go((idx + 1) % TRACKS.length, XFADE, XFADE); }
+      if (d !== decks[cur] || !playing || d.fading || !isFinite(a.duration) || a.duration < XFADE * 3) return;
+      if (a.currentTime >= a.duration - XFADE) { d.fading = true; go(repeat ? idx : step(1), XFADE, XFADE); }
     });
-    a.addEventListener('ended', () => { if (d === decks[cur] && !d.fading && playing) go((idx + 1) % TRACKS.length, 0.05, SKIP_FADE); });
+    a.addEventListener('ended', () => { if (d === decks[cur] && !d.fading && playing) go(repeat ? idx : step(1), 0.05, SKIP_FADE); });
     a.addEventListener('playing', () => { if (d === decks[cur]) fails = 0; });
     a.addEventListener('error', () => onFail(d));
     return d;
@@ -1084,24 +1169,24 @@ const player = MUSIC_ON ? (() => {
     if (ctx) return;
     const AC = window.AudioContext || window.webkitAudioContext;
     ctx = new AC();
-    master = ctx.createGain(); master.connect(ctx.destination);          // mute
-    bus = ctx.createGain(); bus.gain.value = 0; bus.connect(master);     // play/pause + first fade-in
+    master = ctx.createGain(); master.gain.value = muted ? 0 : 1; master.connect(ctx.destination);   // mute
+    bus = ctx.createGain(); bus.gain.value = 0; bus.connect(master);                                 // play/pause + first fade-in
     decks.forEach(d => { d.g = ctx.createGain(); d.g.gain.value = 0; ctx.createMediaElementSource(d.a).connect(d.g).connect(bus); });
   }
   function load(d, i) {
     if (d.idx === i && d.a.getAttribute('src')) return;
-    d.idx = i; d.a.preload = 'auto'; d.a.src = TRACKS[i].src; d.a.load();
+    d.idx = i; d.a.preload = 'auto'; d.a.src = TRACKS[i].file; d.a.load();
   }
   function preloadNext(my) {
     if (my !== token) return;
-    const other = decks[1 - cur], ni = (idx + 1) % TRACKS.length;
+    const other = decks[1 - cur], ni = repeat ? idx : peekNext();
     if (other.idx !== ni) { other.a.pause(); load(other, ni); }
   }
   function onFail(d) {
-    d.idx = -1;                                   // force a reload next time
+    d.idx = -1;                                                   // force a reload next time
     if (d !== decks[cur] || !playing) return;
-    if (++fails >= TRACKS.length) { setPlaying(false); return; }   // nothing playable: stop quietly
-    go((idx + 1) % TRACKS.length, 0.05, SKIP_FADE);
+    if (++fails >= N) { setPlaying(false); return; }               // nothing playable: stop quietly
+    go(step(1), 0.05, SKIP_FADE);
   }
   function go(i, fadeOut, fadeIn) {
     const my = ++token, old = decks[cur], nd = decks[1 - cur];
@@ -1114,16 +1199,16 @@ const player = MUSIC_ON ? (() => {
     const p = nd.a.play(); if (p) p.catch(err => { if (err && err.name !== 'AbortError') onFail(nd); });
     ramp(nd.g.gain, 1, fadeIn);
     if (!playing) setPlaying(true, 0.25);
-    showTitle();
+    persist(); showTitle(); changed();
     setTimeout(() => preloadNext(my), Math.max(fadeOut, fadeIn) * 1000 + 150);
   }
   function setPlaying(on, fade = 0.3) {
     playing = on;
-    updateIcons();
+    changed();
     if (!ctx) return;
     if (on) {
       ctx.resume();
-      const d = decks[cur]; const p = d.a.play(); if (p) p.catch(() => {});
+      const p = decks[cur].a.play(); if (p) p.catch(() => {});
       ramp(bus.gain, 1, fade);
     } else {
       ramp(bus.gain, 0, fade);
@@ -1132,52 +1217,184 @@ const player = MUSIC_ON ? (() => {
   }
   const songEl = document.getElementById('song');
   function showTitle() {
-    songEl.textContent = `${TRACKS[idx].title} — ${ARTIST}`;
+    songEl.textContent = `${TRACKS[idx].title} — ${TRACKS[idx].artist || 'C418'}`;
     gsap.killTweensOf(songEl);
     gsap.timeline().fromTo(songEl, { opacity: 0 }, { opacity: 1, duration: 0.7, ease: 'sine.out' }).to(songEl, { opacity: 0.28, duration: 1.6, ease: 'sine.inOut' }, '+=3');
   }
-  const playIcon = document.getElementById('pPlayIcon'), muteIcon = document.getElementById('pMuteIcon');
-  const playBtn = document.getElementById('pPlay'), muteBtn = document.getElementById('pMute');
-  function updateIcons() {
-    playIcon.setAttribute('d', playing ? 'M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z' : 'M7 4.5v15l12.5-7.5z');
-    playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
-    muteIcon.setAttribute('d', muted ? 'M16 9.5l5 5M21 9.5l-5 5' : 'M16 9a4.2 4.2 0 010 6M18.6 6.5a7.6 7.6 0 010 11');
-    muteBtn.setAttribute('aria-label', muted ? 'Unmute' : 'Mute');
-  }
-  // the first track is the only file fetched before the tap
-  load(decks[0], 0);
+  const changed = () => onChange && onChange({ idx, playing, muted, shuffle, repeat });
+
+  load(decks[0], idx);              // the first song is the only file fetched before the tap
   return {
-    start() {                                     // must run inside the tap gesture (iOS)
+    tracks: TRACKS,
+    start() {                       // must run inside the tap gesture (iOS)
       ensureCtx(); ctx.resume();
       const d = decks[cur]; d.g.gain.setValueAtTime(1, now());
       const p = d.a.play(); if (p) p.catch(err => { if (err && err.name !== 'AbortError') onFail(d); });
-      playing = true; updateIcons(); ramp(bus.gain, 1, FIRST_FADE);       // fade in from silence
-      showTitle();
+      playing = true; ramp(bus.gain, 1, FIRST_FADE);          // fade in from silence
+      showTitle(); changed(); persist();
       setTimeout(() => preloadNext(token), 1500);
     },
     toggle() { if (ctx) setPlaying(!playing); },
-    next() { if (ctx) go((idx + 1) % TRACKS.length, SKIP_FADE, SKIP_FADE); },
-    prev() { if (ctx) go((idx + TRACKS.length - 1) % TRACKS.length, SKIP_FADE, SKIP_FADE); },
-    mute() { if (!ctx) return; muted = !muted; ramp(master.gain, muted ? 0 : 1, 0.25); updateIcons(); },
+    next() { if (ctx) go(step(1), SKIP_FADE, SKIP_FADE); },
+    prev() { if (ctx) go(step(-1), SKIP_FADE, SKIP_FADE); },
+    pick(i) {                       // crossfade to a chosen song; the playlist continues from there
+      if (!ctx || i < 0 || i >= N) return;
+      if (shuffle) buildOrder(i); else pos = i;
+      go(i, XFADE, XFADE);
+    },
+    mute() { muted = !muted; if (ctx) ramp(master.gain, muted ? 0 : 1, 0.25); persist(); changed(); },
+    shuffle() { shuffle = !shuffle; buildOrder(idx); persist(); changed(); if (ctx) preloadNext(token); },
+    repeat() { repeat = !repeat; persist(); changed(); if (ctx) preloadNext(token); },
     state() {
-      return { idx, title: TRACKS[idx].title, playing, muted, cur, bus: bus && bus.gain.value, master: master && master.gain.value,
+      return { idx, title: TRACKS[idx].title, playing, muted, shuffle, repeat, cur, pos, upcoming: shuffle ? order.slice(pos, pos + 6) : null,
+        bus: bus && bus.gain.value, master: master && master.gain.value,
         decks: decks.map(d => ({ src: d.a.getAttribute('src'), idx: d.idx, paused: d.a.paused, t: d.a.currentTime, dur: d.a.duration, gain: d.g && d.g.gain.value })) };
     },
+    emit: () => changed(),
     _seekNearEnd(sec = 4) { const a = decks[cur].a; if (isFinite(a.duration)) a.currentTime = a.duration - sec; },
   };
-})() : null;
-window.__player = player;
+}
+
+/* ---------------- pill buttons ---------------- */
+const playerEl = document.getElementById('player');
+const $ = id => document.getElementById(id);
+const ICON = {
+  play: 'M7 4.5v15l12.5-7.5z', pause: 'M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z',
+  vol: 'M16 9a4.2 4.2 0 010 6M18.6 6.5a7.6 7.6 0 010 11', mute: 'M16 9.5l5 5M21 9.5l-5 5',
+};
+function renderPill(s) {
+  $('pPlayIcon').setAttribute('d', s.playing ? ICON.pause : ICON.play);
+  $('pPlay').setAttribute('aria-label', s.playing ? 'Pause' : 'Play');
+  $('pMuteIcon').setAttribute('d', s.muted ? ICON.mute : ICON.vol);
+  $('pMute').setAttribute('aria-label', s.muted ? 'Unmute' : 'Mute');
+  $('pShuffle').setAttribute('aria-pressed', String(s.shuffle));
+  $('pRepeat').setAttribute('aria-pressed', String(s.repeat));
+}
+
+/* ---------------- song picker: bottom sheet on phones, side panel on desktop ---------------- */
+const sheetMQ = matchMedia('(max-width: 640px)');
+const picker = { open: false, set: () => {}, render: () => {} };
+function buildPicker(TRACKS) {
+  const root = document.createElement('div');
+  root.id = 'picker';
+  root.innerHTML = `
+    <div class="pk-backdrop"></div>
+    <section class="pk-panel" role="dialog" aria-modal="true" aria-label="Song list">
+      <div class="pk-grab" aria-hidden="true"><i></i></div>
+      <header class="pk-head"><div><b>Volume Alpha</b><small></small></div>
+        <button class="pk-close" type="button" aria-label="Close song list"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+      <label class="pk-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input type="search" placeholder="Search songs" aria-label="Search songs" autocomplete="off" spellcheck="false" enterkeyhint="search"></label>
+      <ul class="pk-list" role="listbox" aria-label="Songs"></ul>
+      <p class="pk-empty" hidden>No songs match</p>
+    </section>`;
+  document.body.appendChild(root);
+  const panel = root.querySelector('.pk-panel'), backdrop = root.querySelector('.pk-backdrop');
+  const list = root.querySelector('.pk-list'), input = root.querySelector('input'), empty = root.querySelector('.pk-empty');
+  root.querySelector('small').textContent = `${TRACKS[0].artist || 'C418'} · ${TRACKS.length} songs`;
+  const rows = TRACKS.map((t, i) => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pk-row'; b.setAttribute('role', 'option'); b.dataset.i = i;
+    b.innerHTML = '<span class="pk-n"></span><span class="pk-t"></span><span class="pk-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="pk-d"></span>';
+    b.children[0].textContent = t.n; b.children[1].textContent = t.title; b.children[3].textContent = t.duration || '';
+    b.addEventListener('click', () => { if (player) player.pick(i); });
+    li.appendChild(b); list.appendChild(li);
+    return { li, b, key: fold(t.title), n: String(t.n) };
+  });
+  input.addEventListener('input', () => {
+    const q = fold(input.value.trim());
+    let shown = 0;
+    rows.forEach(r => { const ok = !q || r.key.includes(q) || r.n === q; r.li.hidden = !ok; shown += ok; });
+    empty.hidden = shown > 0;
+  });
+  let active = -1;
+  picker.render = s => {
+    if (s.idx !== active) {
+      if (rows[active]) { rows[active].b.classList.remove('on'); rows[active].b.setAttribute('aria-selected', 'false'); }
+      active = s.idx; rows[active].b.classList.add('on'); rows[active].b.setAttribute('aria-selected', 'true');
+    }
+    root.classList.toggle('playing', s.playing);
+  };
+  const scrollToActive = () => { const r = rows[active]; if (r && !r.li.hidden) list.scrollTop = r.li.offsetTop - list.clientHeight / 2 + r.li.offsetHeight / 2; };
+  const hidden = () => sheetMQ.matches ? { yPercent: 100, xPercent: 0, y: 0 } : { xPercent: 110, yPercent: 0, y: 0 };
+  picker.set = open => {
+    if (open === picker.open) return;
+    picker.open = open;
+    controls.enabled = !open;                       // the bouquet ignores drags while the list is open
+    $('pList').setAttribute('aria-expanded', String(open));
+    gsap.killTweensOf([panel, backdrop]);
+    if (open) {
+      root.classList.add('show');
+      scrollToActive();
+      gsap.fromTo(panel, hidden(), { xPercent: 0, yPercent: 0, y: 0, duration: 0.5, ease: 'power3.out' });
+      gsap.fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'sine.out' });
+      if (!sheetMQ.matches) setTimeout(() => { if (picker.open) input.focus({ preventScroll: true }); }, 60);
+    } else {
+      input.blur();
+      gsap.to(panel, { ...hidden(), y: sheetMQ.matches ? gsap.getProperty(panel, 'y') : 0, duration: 0.36, ease: 'power2.in',
+        onComplete: () => { root.classList.remove('show'); gsap.set(panel, { clearProps: 'transform' }); } });
+      gsap.to(backdrop, { opacity: 0, duration: 0.3 });
+    }
+  };
+  backdrop.addEventListener('click', () => picker.set(false));
+  root.querySelector('.pk-close').addEventListener('click', () => picker.set(false));
+  // swipe down to close (sheet only): from the grab bar/header, or from the list when it is scrolled to the top
+  let drag = null;
+  panel.addEventListener('touchstart', e => {
+    if (!sheetMQ.matches || e.touches.length !== 1 || e.target.closest('input')) return;
+    const inList = !!e.target.closest('.pk-list');
+    drag = { y0: e.touches[0].clientY, dy: 0, t0: performance.now(), inList, active: !inList };
+  }, { passive: true });
+  panel.addEventListener('touchmove', e => {
+    if (!drag) return;
+    const y = e.touches[0].clientY;
+    if (!drag.active) {
+      if (y - drag.y0 > 8 && list.scrollTop <= 0) { drag.active = true; drag.y0 = y; drag.t0 = performance.now(); }
+      else if (y - drag.y0 < -4 || list.scrollTop > 0) { drag = null; return; }
+      else return;
+    }
+    drag.dy = Math.max(0, y - drag.y0);
+    gsap.set(panel, { y: drag.dy });
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+  panel.addEventListener('touchend', () => {
+    const d = drag; drag = null;
+    if (!d || !d.active) return;
+    const v = d.dy / Math.max(1, performance.now() - d.t0);
+    if (d.dy > 90 || v > 0.55) picker.set(false);
+    else gsap.to(panel, { y: 0, duration: 0.3, ease: 'power2.out' });
+  });
+  // the list scrolls on its own: never let wheel/touch reach the page or the 3D camera
+  root.addEventListener('wheel', e => e.stopPropagation(), { passive: true });
+  sheetMQ.addEventListener && sheetMQ.addEventListener('change', () => { if (picker.open) gsap.set(panel, { xPercent: 0, yPercent: 0, y: 0 }); });
+}
+
+/* ---------------- load the playlist ---------------- */
+let player = null;
+const playlistReady = !MUSIC_ON ? Promise.resolve(null) : fetch('music/playlist.json')
+  .then(r => { if (!r.ok) throw new Error('playlist ' + r.status); return r.json(); })
+  .then(list => {
+    const T = (Array.isArray(list) ? list : []).filter(t => t && t.file && t.title).sort((a, b) => a.n - b.n);
+    if (!T.length) throw new Error('empty playlist');
+    buildPicker(T);
+    player = createPlayer(T, s => { renderPill(s); picker.render(s); });
+    player.emit();
+    window.__player = player;
+    return player;
+  })
+  .catch(() => null);                                 // no playlist: the bouquet still works, just silently
 
 /* ---------------- tap to open 💐 (unlocks audio, starts the bloom) ---------------- */
-const playerEl = document.getElementById('player');
 let opened = false;
+function showPill() { playerEl.style.display = 'flex'; requestAnimationFrame(() => playerEl.classList.add('on')); }
 function openBouquet() {
   if (opened) return; opened = true;
-  if (player) player.start();
+  if (player) { player.start(); showPill(); }
+  else playlistReady.then(p => { if (p) { p.start(); showPill(); } });
   tl.play(0);
   const gate = document.getElementById('gate');
   if (gate) gsap.to(gate, { opacity: 0, duration: 0.9, ease: 'sine.out', onComplete: () => gate.remove() });
-  if (player) { playerEl.style.display = 'flex'; requestAnimationFrame(() => playerEl.classList.add('on')); }
 }
 if (STILL) tl.progress(1);
 else if (!MUSIC_ON) tl.play(0);
@@ -1187,14 +1404,19 @@ else {
   gate.innerHTML = '<span>tap to open 💐</span>';
   gate.addEventListener('click', openBouquet);
   document.body.appendChild(gate);
-  const bind = (id, fn) => document.getElementById(id).addEventListener('click', e => { e.stopPropagation(); if (e.detail > 0) e.currentTarget.blur(); fn(); });  // pointer clicks drop focus so Space stays play/pause
-  bind('pPrev', () => player.prev()); bind('pPlay', () => player.toggle());
-  bind('pNext', () => player.next()); bind('pMute', () => player.mute());
+  const bind = (id, fn) => $(id).addEventListener('click', e => { e.stopPropagation(); if (e.detail > 0) e.currentTarget.blur(); if (player) fn(); });  // pointer clicks drop focus so Space stays play/pause
+  bind('pPrev', () => player.prev()); bind('pPlay', () => player.toggle()); bind('pNext', () => player.next());
+  bind('pShuffle', () => player.shuffle()); bind('pRepeat', () => player.repeat()); bind('pMute', () => player.mute());
+  bind('pList', () => picker.set(!picker.open));
   let touchTimer = 0;
   playerEl.addEventListener('touchstart', () => { playerEl.classList.add('touch'); clearTimeout(touchTimer); touchTimer = setTimeout(() => playerEl.classList.remove('touch'), 2500); }, { passive: true });
   window.addEventListener('keydown', e => {
-    if (e.target && e.target.closest && e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return;  // let the focused button handle it
+    if (e.key === 'Escape' && picker.open) { e.preventDefault(); picker.set(false); return; }
+    const t = e.target;
+    if (t && t.closest && t.closest('input, textarea')) return;                                     // typing in the search box
+    if (t && t.closest && t.closest('button') && (e.key === ' ' || e.key === 'Enter')) return;     // let the focused button handle it
     if (!opened) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); openBouquet(); } return; }
+    if (!player) return;
     if (e.key === ' ' || e.code === 'Space') { e.preventDefault(); player.toggle(); }
     else if (e.key === 'ArrowRight') { e.preventDefault(); player.next(); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); player.prev(); }
@@ -1207,6 +1429,7 @@ else {
 const fpsEl = document.getElementById('fps');
 const stats = { fps: 0, frames: 0, quality: QUALITY, points: POINT_COUNT, drawCalls: 0, buildMs: Math.round(buildMs), pixelRatio };
 window.__bouquet = stats;
+Object.defineProperty(stats, 'camera', { get: () => camera.position.toArray().map(v => +v.toFixed(3)), enumerable: false });   // for automated checks
 let last = performance.now(), acc = 0, accN = 0, lowStreak = 0, time = 0;
 function syncUniforms() {
   for (let i = 0; i < GROUPS.length; i++) {

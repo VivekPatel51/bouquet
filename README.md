@@ -39,24 +39,40 @@ Then open the URL it prints (usually http://localhost:3000). Any static file ser
 
 ## Music
 
-The page opens on a **tap to open 💐** screen. Phones block autoplay, so that tap starts the bloom animation and track 1 at the same moment. The playlist is **Mice on Venus → Subwoofer Lullaby → Sweden** by C418, and it loops.
+The whole album plays: C418, *Minecraft – Volume Alpha* (24 tracks). The page opens on a **tap to open 💐** screen, because phones block autoplay. That tap starts the bloom and the music together, fading in from silence.
 
-**Player:**
-- **Controls:** a glass pill at the bottom has ⏮ previous, ⏯ play/pause, ⏭ next and 🔇 mute. Each button is a 44 px touch target.
-- **Keyboard:** Space plays or pauses, ← goes to the previous song, → to the next.
-- **Fades:** music fades in from silence on the first tap. Each song crossfades into the next over 2 s, and skipping fades over 0.5 s.
-- **Title:** "Sweden — C418" fades in when the song changes, then dims.
+**Playlist**
+- **Order:** by default it starts on Mice on Venus, continues through the album in track order and loops.
+- **Source:** the player reads `music/playlist.json`, so no song details are hard-coded.
 
-**Behind the scenes:**
+**Controls** (a glass pill at the bottom, every button 44 px)
+- **Buttons:** ⏮ ⏯ ⏭, 🔀 shuffle, 🔁 repeat-one, 🔇 mute and ♫ song list.
+- **Shuffle:** plays every song once in a random order before any song repeats.
+- **Keyboard:** Space plays or pauses, ← goes to the previous song, → to the next, and Esc closes the song list.
+- **Fades:** songs crossfade over 2 s, and skipping fades over 0.5 s.
+- **Title:** "Sweden — C418" fades in on each change, then dims.
+
+**Song list** (opened with ♫)
+- **Phone:** a bottom sheet about 60% of the screen tall. Swipe down or tap outside to close it.
+- **Desktop:** a 320 px panel on the right.
+- **Search:** filters by title and ignores accents, so "equin" finds Équinoxe.
+- **Playing song:** highlighted with an animated equaliser. The list scrolls to it when opened.
+- **Picking a song:** crossfades to it, and the playlist continues from there.
+- **Scrolling:** the list scrolls on its own, without moving the page or the bouquet.
+
+**Behind the scenes**
 - **Two decks:** audio runs through two `<audio>` decks routed into Web Audio gain nodes. iOS ignores `audio.volume`, so the fades have to go through Web Audio.
-- **Loading:** only the current track and the next one are ever fetched.
-- **Errors:** a file that fails to load is skipped quietly.
+- **Loading:** only the current song and the next one are fetched, never the whole album.
+- **Errors:** a song that fails to load is skipped quietly.
+- **Saved settings:** the last song, shuffle, repeat and mute are saved in `localStorage`. Playback still always waits for the tap.
 
-The files in `music/` are 128 kbps MP3s encoded with ffmpeg, with their title and artist tags kept:
+**Files** are named `music/NN-slug.mp3`: 128 kbps MP3s from ffmpeg, keeping the title, artist and track tags. Re-encode a track like this:
 
 ```sh
-ffmpeg -i "<source>.mp3" -map 0:a -c:a libmp3lame -b:a 128k -map_metadata 0 -id3v2_version 3 music/sweden.mp3
+ffmpeg -i "<source>.mp3" -map 0:a -c:a libmp3lame -b:a 128k -map_metadata 0 -id3v2_version 3 music/18-sweden.mp3
 ```
+
+Each `playlist.json` entry looks like `{ "n": 11, "title": "Mice on Venus", "artist": "C418", "file": "music/11-mice-on-venus.mp3", "duration": "4:41" }`, and the list is sorted by track number.
 
 `?still` and `?solo=` skip the tap screen and the music.
 
